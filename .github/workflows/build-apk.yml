@@ -20,10 +20,13 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/index.html
+          cp -r vendor www/vendor
           sed -i 's/"webDir": "."/"webDir": "www"/g' capacitor.config.json
           npm install
           npx cap add android
           npx cap sync android
+      - name: Signing key before build
+        run: if [ -f ~/.android/debug.keystore ]; then echo "::notice::keystore present before build: $(keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA256 | head -1)"; else echo "::notice::no keystore before build"; fi
       - name: Compile Debug APK
         run: |
           cd android
@@ -34,3 +37,5 @@ jobs:
         with:
           name: Alpna-Fruit-POS-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Signing key used
+        run: echo "::notice::signed with $(keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA256 | head -1)"

@@ -23,6 +23,7 @@ jobs:
         run: |
           mkdir -p www
           cp owner.html www/index.html
+          cp -r vendor www/vendor
           cat > capacitor.config.json <<'JSON'
           {
             "appId": "com.alpnafruit.owner",
