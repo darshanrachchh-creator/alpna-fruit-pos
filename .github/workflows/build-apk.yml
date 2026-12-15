@@ -26,7 +26,8 @@ jobs:
           npx cap add android
           npx cap sync android
       - name: Signing key before build
-        run: if [ -f ~/.android/debug.keystore ]; then echo "::notice::keystore present before build: $(keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA256 | head -1)"; else echo "::notice::no keystore before build"; fi
+        run: |
+          if [ -f ~/.android/debug.keystore ]; then echo "::notice::keystore present before build: $(keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA256 | head -1)"; else echo "::notice::no keystore before build"; fi
       - name: Compile Debug APK
         run: |
           cd android
@@ -38,4 +39,5 @@ jobs:
           name: Alpna-Fruit-POS-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
       - name: Signing key used
-        run: echo "::notice::signed with $(keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA256 | head -1)"
+        run: |
+          echo "::notice::signed with $(keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA256 | head -1)"
