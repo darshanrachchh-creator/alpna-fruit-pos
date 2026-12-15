@@ -1,6 +1,6 @@
 {
-  "appId": "com.alpnafruit.pos",
-  "appName": "Alpna Fruit POS",
+  "appId": "com.alpnafruit.reworked",
+  "appName": "Alpna POS Reworked",
   "webDir": ".",
   "server": {
     "androidScheme": "https"
