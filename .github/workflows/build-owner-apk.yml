@@ -23,6 +23,7 @@ jobs:
         run: |
           mkdir -p www
           cp owner.html www/index.html
+          python3 tools/seed_clouds.py www/index.html
           cp -r vendor www/vendor
           cat > capacitor.config.json <<'JSON'
           {

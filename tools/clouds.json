@@ -1,0 +1,18 @@
+{
+ "shop": {
+  "apiKey": "AIzaSyAGpHdRNpaTeKkhUmX1DkrCH6iQObo9W98",
+  "authDomain": "alpnapos.firebaseapp.com",
+  "projectId": "alpnapos",
+  "storageBucket": "alpnapos.firebasestorage.app",
+  "messagingSenderId": "473052581640",
+  "appId": "1:473052581640:web:a3b0195949a0c6405ba6bd"
+ },
+ "billing": {
+  "apiKey": "AIzaSyAu4uF0l3m_fEwx6H-RjT_Io4kB8MKjANA",
+  "authDomain": "billing-89af2.firebaseapp.com",
+  "projectId": "billing-89af2",
+  "storageBucket": "billing-89af2.firebasestorage.app",
+  "messagingSenderId": "548996260616",
+  "appId": "1:548996260616:web:1afe8f1ff2764b167f42bd"
+ }
+}

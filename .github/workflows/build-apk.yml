@@ -20,6 +20,7 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/index.html
+          python3 tools/seed_clouds.py www/index.html
           cp -r vendor www/vendor
           sed -i 's/"webDir": "."/"webDir": "www"/g' capacitor.config.json
           npm install
